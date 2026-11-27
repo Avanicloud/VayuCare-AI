@@ -1,0 +1,6 @@
+{
+  "name": "VayuCare AI",
+  "description": "Urban Air Quality Assistant — personalized winter smog action plans, indoor air quality hacks, and sustainable habit swaps powered by Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
