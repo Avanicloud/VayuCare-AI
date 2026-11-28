@@ -5,17 +5,10 @@ export type SensitivityProfile =
   | 'Asthma / Respiratory Condition'
   | 'Outdoor Worker';
 
-export type CommuteMode =
-  | 'Solo Car'
-  | 'Two-Wheeler'
-  | 'Metro / Public Transit'
-  | 'Work From Home';
+export type CommuteMode = 'Solo Car' | 'Two-Wheeler' | 'Metro / Public Transit' | 'Work From Home';
 
 export type HomeSetupOption =
-  | 'LPG / Gas'
-  | 'Induction / Electric'
-  | 'Air Purifier Available'
-  | 'Natural Ventilation Only';
+  'LPG / Gas' | 'Induction / Electric' | 'Air Purifier Available' | 'Natural Ventilation Only';
 
 export interface AirQualityInput {
   city: string;
@@ -62,13 +55,7 @@ export interface AirQualityPlan {
   sustainableSwaps: SustainableSwap[];
 }
 
-export type AqiCategory =
-  | 'Good'
-  | 'Satisfactory'
-  | 'Moderate'
-  | 'Poor'
-  | 'Very Poor'
-  | 'Severe';
+export type AqiCategory = 'Good' | 'Satisfactory' | 'Moderate' | 'Poor' | 'Very Poor' | 'Severe';
 
 export interface AqiCategoryInfo {
   category: AqiCategory;

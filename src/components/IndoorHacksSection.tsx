@@ -1,10 +1,6 @@
 import React from 'react';
 import { Check, Home, TrendingUp } from 'lucide-react';
-import {
-  EffortLevel,
-  EffectivenessRating,
-  IndoorHack,
-} from '../types/airQuality';
+import { EffortLevel, EffectivenessRating, IndoorHack } from '../types/airQuality';
 
 interface IndoorHacksSectionProps {
   hacks: IndoorHack[];
@@ -31,16 +27,9 @@ function getEffectivenessStyle(rating: EffectivenessRating): string {
  */
 export const IndoorHacksSection: React.FC<IndoorHacksSectionProps> = React.memo(({ hacks }) => {
   return (
-    <section
-      id="indoor-hacks"
-      aria-labelledby="indoor-heading"
-      className="space-y-4"
-    >
+    <section id="indoor-hacks" aria-labelledby="indoor-heading" className="space-y-4">
       <div>
-        <h3
-          id="indoor-heading"
-          className="font-display text-lg font-semibold text-slate-900"
-        >
+        <h3 id="indoor-heading" className="font-display text-lg font-semibold text-slate-900">
           2. Room-by-Room Indoor Air Quality Hacks
         </h3>
         <p className="mt-0.5 text-sm text-slate-600">
@@ -66,9 +55,7 @@ export const IndoorHacksSection: React.FC<IndoorHacksSectionProps> = React.memo(
                 {hack.title}
               </h4>
 
-              <p className="mt-2 text-sm text-slate-700 leading-relaxed">
-                {hack.actionSteps}
-              </p>
+              <p className="mt-2 text-sm text-slate-700 leading-relaxed">{hack.actionSteps}</p>
             </div>
 
             <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3.5">

@@ -14,10 +14,7 @@ interface ErrorBoundaryState {
  * Top-level React Error Boundary protecting the VayuCare AI interface
  * from unexpected runtime exceptions and offering a safe recovery action.
  */
-export class ErrorBoundary extends React.Component<
-  ErrorBoundaryProps,
-  ErrorBoundaryState
-> {
+export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundaryState> {
   public constructor(props: ErrorBoundaryProps) {
     super(props);
     this.state = {
@@ -50,16 +47,14 @@ export class ErrorBoundary extends React.Component<
             className="w-full max-w-lg rounded-xl border border-red-300 bg-white p-6 sm:p-8"
           >
             <div className="flex items-start gap-3">
-              <AlertTriangle
-                className="mt-0.5 h-6 w-6 shrink-0 text-red-700"
-                aria-hidden="true"
-              />
+              <AlertTriangle className="mt-0.5 h-6 w-6 shrink-0 text-red-700" aria-hidden="true" />
               <div>
                 <h1 className="font-display text-lg font-bold text-slate-900">
                   Something went wrong
                 </h1>
                 <p className="mt-1.5 text-sm text-slate-700 leading-relaxed">
-                  VayuCare AI encountered an unexpected interface error. Your inputs were not lost on the server.
+                  VayuCare AI encountered an unexpected interface error. Your inputs were not lost
+                  on the server.
                 </p>
                 {this.state.errorMessage && (
                   <p className="mt-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-xs text-slate-700">

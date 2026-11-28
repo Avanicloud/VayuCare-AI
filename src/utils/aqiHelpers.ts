@@ -1,3 +1,4 @@
+import { AQI_THRESHOLDS, MAX_AQI, MAX_CITY_LENGTH, MIN_AQI } from '../constants/config';
 import {
   AirQualityInput,
   AirQualityPlan,
@@ -9,11 +10,6 @@ import {
   SENSITIVITY_OPTIONS,
   SensitivityProfile,
 } from '../types/airQuality';
-
-/** Minimum allowed Air Quality Index value. */
-export const MIN_AQI = 0;
-/** Maximum allowed Air Quality Index value. */
-export const MAX_AQI = 500;
 
 /**
  * Clamps an arbitrary numeric value to a valid integer AQI range [0, 500].
@@ -37,15 +33,21 @@ export function sanitizeTextInput(raw: string, maxLength = 80): string {
     return '';
   }
 
-  let cleaned = raw
-    // Strip HTML/XML-like tags
-    .replace(/<[^>]*>/g, ' ')
-    // Strip ASCII control characters (including newlines/tabs)
-    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+  const withoutTags = raw.replace(/<[^>]*>/g, ' ');
+  let withoutControlChars = '';
+  for (const ch of withoutTags) {
+    const code = ch.charCodeAt(0);
+    withoutControlChars += code < 32 || code === 127 ? ' ' : ch;
+  }
+
+  let cleaned = withoutControlChars
     // Strip markdown/code delimiters & brace sequences
     .replace(/[`{}[\]$\\]/g, '')
     // Neutralize common prompt-injection keywords
-    .replace(/\b(ignore|disregard|forget)\s+(all\s+)?(previous|prior|above)\s+(instructions?|prompts?|rules?)\b/gi, '')
+    .replace(
+      /\b(ignore|disregard|forget)\s+(all\s+)?(previous|prior|above)\s+(instructions?|prompts?|rules?)\b/gi,
+      ''
+    )
     .replace(/\b(system|assistant|user)\s*:/gi, '')
     // Collapse whitespace
     .replace(/\s+/g, ' ')
@@ -62,7 +64,7 @@ export function sanitizeTextInput(raw: string, maxLength = 80): string {
  * Validates and normalizes the full AirQualityInput payload.
  */
 export function sanitizeAirQualityInput(input: AirQualityInput): AirQualityInput {
-  const sanitizedCity = sanitizeTextInput(input.city, 60) || 'New Delhi';
+  const sanitizedCity = sanitizeTextInput(input.city, MAX_CITY_LENGTH) || 'New Delhi';
   const clampedAqi = clampAqi(Number(input.aqi));
 
   const validSensitivities = Array.from(
@@ -86,8 +88,7 @@ export function sanitizeAirQualityInput(input: AirQualityInput): AirQualityInput
   const validHomeSetups = Array.from(
     new Set(
       (Array.isArray(input.homeSetup) ? input.homeSetup : []).filter(
-        (item): item is HomeSetupOption =>
-          (HOME_SETUP_OPTIONS as readonly string[]).includes(item)
+        (item): item is HomeSetupOption => (HOME_SETUP_OPTIONS as readonly string[]).includes(item)
       )
     )
   );
@@ -123,7 +124,7 @@ export function buildCacheKey(input: AirQualityInput): string {
 export function classifyAqi(rawAqi: number): AqiCategoryInfo {
   const aqi = clampAqi(rawAqi);
 
-  if (aqi <= 50) {
+  if (aqi <= AQI_THRESHOLDS.GOOD_MAX) {
     return {
       category: 'Good',
       rangeLabel: '0–50',
@@ -132,38 +133,42 @@ export function classifyAqi(rawAqi: number): AqiCategoryInfo {
     };
   }
 
-  if (aqi <= 100) {
+  if (aqi <= AQI_THRESHOLDS.SATISFACTORY_MAX) {
     return {
       category: 'Satisfactory',
       rangeLabel: '51–100',
-      healthSummary: 'Minor breathing discomfort possible only for unusually sensitive individuals.',
+      healthSummary:
+        'Minor breathing discomfort possible only for unusually sensitive individuals.',
       badgeClasses: 'bg-teal-50 text-teal-900 border-teal-300',
     };
   }
 
-  if (aqi <= 200) {
+  if (aqi <= AQI_THRESHOLDS.MODERATE_MAX) {
     return {
       category: 'Moderate',
       rangeLabel: '101–200',
-      healthSummary: 'Breathing discomfort for people with asthma, heart disease, children, and older adults.',
+      healthSummary:
+        'Breathing discomfort for people with asthma, heart disease, children, and older adults.',
       badgeClasses: 'bg-amber-50 text-amber-900 border-amber-300',
     };
   }
 
-  if (aqi <= 300) {
+  if (aqi <= AQI_THRESHOLDS.POOR_MAX) {
     return {
       category: 'Poor',
       rangeLabel: '201–300',
-      healthSummary: 'Breathing discomfort on prolonged exposure; limit strenuous outdoor exertion.',
+      healthSummary:
+        'Breathing discomfort on prolonged exposure; limit strenuous outdoor exertion.',
       badgeClasses: 'bg-orange-50 text-orange-950 border-orange-300',
     };
   }
 
-  if (aqi <= 400) {
+  if (aqi <= AQI_THRESHOLDS.VERY_POOR_MAX) {
     return {
       category: 'Very Poor',
       rangeLabel: '301–400',
-      healthSummary: 'Respiratory illness risk on prolonged exposure; N95 protection advised outdoors.',
+      healthSummary:
+        'Respiratory illness risk on prolonged exposure; N95 protection advised outdoors.',
       badgeClasses: 'bg-rose-50 text-rose-950 border-rose-300',
     };
   }
@@ -179,10 +184,7 @@ export function classifyAqi(rawAqi: number): AqiCategoryInfo {
 /**
  * Formats the generated action plan into clean plain text for clipboard export.
  */
-export function formatPlanAsPlainText(
-  input: AirQualityInput,
-  plan: AirQualityPlan
-): string {
+export function formatPlanAsPlainText(input: AirQualityInput, plan: AirQualityPlan): string {
   const category = classifyAqi(input.aqi);
   const lines: string[] = [
     `VayuCare AI — Urban Air Quality Action Plan`,

@@ -1,12 +1,6 @@
-import {
-  AirQualityInput,
-  AirQualityPlan,
-  PlanGenerationResult,
-} from '../types/airQuality';
+import { CLIENT_TIMEOUT_MS, MAX_CACHE_ENTRIES } from '../constants/config';
+import { AirQualityInput, AirQualityPlan, PlanGenerationResult } from '../types/airQuality';
 import { buildCacheKey, sanitizeAirQualityInput } from '../utils/aqiHelpers';
-
-const CLIENT_TIMEOUT_MS = 30_000;
-const MAX_CACHE_ENTRIES = 30;
 
 /**
  * In-memory session cache keyed by normalized input parameters.
@@ -118,13 +112,16 @@ export async function generateAirQualityPlan(
   } catch (err) {
     if (err instanceof DOMException && err.name === 'AbortError') {
       throw new Error(
-        'The request timed out after 30 seconds. Check your connection and try again.'
+        'The request timed out after 30 seconds. Check your connection and try again.',
+        { cause: err }
       );
     }
     if (err instanceof Error) {
       throw err;
     }
-    throw new Error('An unexpected error occurred while generating your air quality plan.');
+    throw new Error('An unexpected error occurred while generating your air quality plan.', {
+      cause: err,
+    });
   } finally {
     globalThis.clearTimeout(timeoutId);
   }

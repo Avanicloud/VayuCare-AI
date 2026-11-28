@@ -164,7 +164,8 @@ describe('formatPlanAsPlainText', () => {
           currentHabit: 'Burning mosquito coils indoors',
           sustainableSwap: 'Use physical window mesh & electric vaporizer',
           quantifiedImpactMetric: 'Up to 60% lower indoor PM2.5 spike',
-          scientificExplanation: 'Combustion coils emit fine particulates equivalent to multiple cigarettes.',
+          scientificExplanation:
+            'Combustion coils emit fine particulates equivalent to multiple cigarettes.',
         },
       ],
     };

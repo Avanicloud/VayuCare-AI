@@ -150,7 +150,7 @@ describe('VayuCare AI HTTP Routes (/api/health & /api/generate-plan)', () => {
       fallbackNotice: string;
       plan: {
         summaryHeadline: string;
-        dailyRoutine: Array<{ exposureRiskLevel: string }>;
+        dailyRoutine: { exposureRiskLevel: string }[];
         indoorHacks: unknown[];
         sustainableSwaps: unknown[];
       };

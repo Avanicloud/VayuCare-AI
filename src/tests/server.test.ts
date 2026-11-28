@@ -1,9 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
-import {
-  buildPrompt,
-  generateWithRetry,
-  isValidAirQualityPlan,
-} from '../../server.ts';
+import { generateWithRetry } from '../../server/routes/plan.ts';
+import { buildPrompt, isValidAirQualityPlan } from '../../server/utils/validation.ts';
 import type { AirQualityInput, AirQualityPlan } from '../types/airQuality.ts';
 
 const validMockPlan: AirQualityPlan = {

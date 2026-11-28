@@ -1,11 +1,5 @@
 import React from 'react';
-import {
-  AlertTriangle,
-  CheckCircle2,
-  Clock,
-  Shield,
-  ShieldAlert,
-} from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Clock, Shield, ShieldAlert } from 'lucide-react';
 import { ExposureRiskLevel, TimeBlockRoutine } from '../types/airQuality';
 
 interface RoutineSectionProps {
@@ -47,17 +41,10 @@ function getRiskPresentation(level: ExposureRiskLevel): {
  */
 export const RoutineSection: React.FC<RoutineSectionProps> = React.memo(({ routine }) => {
   return (
-    <section
-      id="daily-routine"
-      aria-labelledby="routine-heading"
-      className="space-y-4"
-    >
+    <section id="daily-routine" aria-labelledby="routine-heading" className="space-y-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <h3
-            id="routine-heading"
-            className="font-display text-lg font-semibold text-slate-900"
-          >
+          <h3 id="routine-heading" className="font-display text-lg font-semibold text-slate-900">
             1. Personalized Low-Emission Daily Routine
           </h3>
           <p className="mt-0.5 text-sm text-slate-600">
@@ -116,9 +103,7 @@ export const RoutineSection: React.FC<RoutineSectionProps> = React.memo(({ routi
                 <p className="text-xs font-semibold text-slate-700">
                   Mask &amp; Protection Protocol
                 </p>
-                <p className="mt-0.5 text-sm text-slate-800">
-                  {block.maskAdvice}
-                </p>
+                <p className="mt-0.5 text-sm text-slate-800">{block.maskAdvice}</p>
               </div>
             </article>
           );
